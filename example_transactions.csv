@@ -1,0 +1,22 @@
+Statement,Header,Feldname,Feldwert
+Statement,Data,Title,Transaction History
+Statement,Data,Period,"June 1, 2023 - November 27, 2026"
+Statement,Data,WhenGenerated,"2026-11-27, 12:00:00 EST"
+Summary,Header,Feldname,Feldwert
+Summary,Data,Basiswährung,EUR
+Summary,Data,Anfangsbarsaldo,0.0
+Summary,Data,Veränderung,0.0
+Summary,Data,Endbarsaldo,0.0
+Transaction History,Header,Date,Account,Description,Transaction Type,Symbol,Quantity,Price,Price Currency,Gross Amount ,Commission,Net Amount
+Transaction History,Data,2026-07-01,U***00000,APPLE INC,Sell,AAPL,-1.0,293.9,USD,257.50635,-0.87617,256.63018
+Transaction History,Data,2026-06-11,U***00000,SANDISK CORP,Buy,SNDK,0.2885,1881.51,USD,-470.556023,-0.86688,-471.422903
+Transaction History,Data,2026-03-10,U***00000,NESTLE SA-REG,Buy,NESN,3.0,76.47,CHF,-253.876028,-1.659971,-255.536
+Transaction History,Data,2026-02-16,U***00000,RHEINMETALL AG,Buy,RHM,0.25,1603.97,EUR,-400.9925,-1.25,-402.2425
+Transaction History,Data,2025-09-15,U***00000,MICROSOFT CORP,Buy,MSFT,1.0,510.17,USD,-435.057666,-0.85277,-435.910436
+Transaction History,Data,2025-08-04,U***00000,ALIBABA GROUP HOLDING-SP ADR,Sell,BABA,-1.0,116.43,USD,100.486072,-0.86306,99.623012
+Transaction History,Data,2025-08-04,U***00000,ALIBABA GROUP HOLDING-SP ADR,Sell,BABA,-0.7588,116.43,USD,76.248831,-,76.248831
+Transaction History,Data,2025-03-03,U***00000,ALIBABA GROUP HOLDING-SP ADR,Buy,BABA,1.7587,127.47,USD,-215.272502,-0.96026,-216.232762
+Transaction History,Data,2025-03-03,U***00000,ALIBABA GROUP HOLDING-SP ADR,Buy,BABA,0.0001,127.47,USD,-0.01224,-,-0.01224
+Transaction History,Data,2024-03-15,U***00000,APPLE INC,Buy,AAPL,1.5,170.63,USD,-235.169937,-0.91883,-236.088767
+Transaction History,Data,2024-03-15,U***00000,APPLE INC,Buy,AAPL,0.5,170.63,USD,-78.389979,-,-78.389979
+Transaction History,Data,2023-06-01,U***00000,NVIDIA CORP,Buy,NVDA,1.0,396.44,USD,-370.671411,-0.935,-371.606411

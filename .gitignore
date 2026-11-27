@@ -1,0 +1,16 @@
+# Personal broker exports (account numbers, trades)
+*.csv
+!example_transactions.csv
+
+# Notebook with personal outputs
+test.ipynb
+.ipynb_checkpoints/
+
+# Python
+__pycache__/
+*.pyc
+
+# Virtual environments / editor
+.venv/
+venv/
+.vscode/
