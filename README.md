@@ -59,4 +59,41 @@ For example it contains a derivation of the analytic solution of the mean-varain
 Results for `example_transactions.csv`
 
 ### Cumulative return
+![Cumulative return](images/cumulative_return.png)
 
+### Principal component analysis
+![PCA](images/pca.png)
+
+### Efficient frontier
+![Efficient frontier](images/efficient_frontier.png)
+
+### Portfolio weights
+![Portfolio weights](images/portfolio_weights.png)
+
+### Metrcis
+- Net invested:    2,297.41 USD (Transaction cost: 10.41 USD)
+- Current value:   3,084.29 USD
+- Realized P/L:    100.35 USD
+- Unrealized P/L:  686.53 USD
+- Total P/L:       786.88 USD
+
+- Annual Return (arithmetic): 0.41006382849366424
+- Annual Return (geometric): 0.39784555640946584
+- Annual Volatility: 0.38921101255832136
+- Sharpe Ratio: 0.925112129091441
+- Sortino Ratio: 1.4152762948380189
+- Max Drawdown: -0.3595548281227985
+- Beta: 1.8086104818397788
+- Alpha (Annual): 0.15277495885730266
+- R²: 0.5160799532711962
+
+- Results Monte Carlo Simulation
+- Average Max Drawdown: -0.36
+- Drawdown at Risk (95%): -0.57
+- Conditional Drawdown at Risk (95%): -0.62
+
+## Sources
+
+- M. Haugh, Mean-Variance Optmization and the CAPM: https://www.columbia.edu/~mh2078/FoundationsFE/MeanVariance-CAPM.pdf
+- https://www.youtube.com/watch?v=o1mCFVt79Y8
+- https://www.youtube.com/watch?v=oKJ5Rb3PI-o
