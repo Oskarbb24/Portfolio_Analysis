@@ -1,6 +1,6 @@
 # Portfolio Analysis
 
-Performance, risk and mean-varaince analysis of a stock portfolio based on an Interactive Brokers (IBKR) transaction export. Prices come from Yahoo Finance ('yfinance').
+Performance, risk and mean-variance analysis of a stock portfolio based on an Interactive Brokers (IBKR) transaction export. Prices come from Yahoo Finance ('yfinance').
 All calculations are done in USD.
 
 ## Features
