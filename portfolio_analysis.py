@@ -40,7 +40,7 @@ def calculate_realized_pnl(transactions):
 
     for _, row in transactions.sort_values('Date').iterrows():
         symbol = row['Symbol'] 
-        qty,  =  row['Quantity'], 
+        qty  =  row['Quantity']
         cash = row['Cash_Flow_USD']
         held_qty, held_cost = cost_basis.get(symbol, (0.0, 0.0))
 
@@ -97,13 +97,13 @@ def calculate_metrics(df_daily_returns, benchmark_returns, r):
     }
 
 
-def plot_cumulative_return(df_daily_returns, benchmark_returns):
+def plot_cumulative_return(df_daily_returns, benchmark_returns, benchmark_symbol):
     portfolio = (1 + df_daily_returns['Daily_returns']).cumprod() - 1
     benchmark = (1 + benchmark_returns.fillna(0)).cumprod() - 1
 
     plt.figure(figsize=(10, 4))
     plt.plot(portfolio * 100, label='Portfolio')
-    plt.plot(benchmark * 100, label='SPY')
+    plt.plot(benchmark * 100, label=benchmark_symbol)
     plt.axhline(0, color='black', linewidth=0.8)
     plt.xlabel('Date')
     plt.ylabel('Cumulative Return (%)')

@@ -4,7 +4,7 @@ from scipy.optimize import minimize
 import matplotlib.pyplot as plt
 
 
-def capm(stock_returns, market_returns, r, Rm):
+def capm(stock_returns, market_returns, R_F, R_M):
     betas = {}
 
     for column in stock_returns.columns:
@@ -13,7 +13,7 @@ def capm(stock_returns, market_returns, r, Rm):
         betas[column] = covariance / market_returns[mask].var()
 
     betas = pd.Series(betas)
-    expected_returns =  r + betas * (Rm - r)
+    expected_returns =  R_F + betas * (R_M - R_F)
 
     return expected_returns
 
@@ -64,7 +64,7 @@ def efficient_frontier(expected_returns, stock_returns_common, r):
         'p_tangency': p_tangency,
         'weights': optimal_portfolio,
         'weights_gmvp': weights_gmvp,
-        'std_gvmp': std_gmvp
+        'std_gmvp': std_gmvp
     }
 
 def long_only_efficient_frontier(expected_returns, stock_returns_common, r):
@@ -146,26 +146,18 @@ def summarize_efficient_frontier(expected_returns, stock_returns_common, r, df_p
 def plot_efficient_frontier(frontier, long_only_frontier, std_current_portfolio, returns_current_portfolio):
     fig, axes = plt.subplots(1, 2, figsize=(14, 6), sharex=True, sharey=True)
 
-    axes[0].plot(frontier['std'] * 100, frontier['returns'] * 100, color='blue', label='Frontier without a Riskfree Security')
-    axes[0].plot(frontier['std_line'] * 100, frontier['returns_line'] * 100, color='red', label='Frontier with a Riskfree Security')
-    axes[0].scatter(frontier['std_tangency'] * 100, frontier['p_tangency'] * 100, zorder=5, color='black', label='Tangency-Portfolio')
-    axes[0].scatter(std_current_portfolio * 100, returns_current_portfolio * 100, zorder=5, color='green', label='Current Portfolio')
-    axes[0].set_xlabel('volatility (%)')
-    axes[0].set_ylabel('return (%)')
-    axes[0].set_title('Long & Short Efficient Frontier')
-    axes[0].grid(True, linestyle=':')
-    axes[0].legend(loc='upper left')
+    panels = [(frontier, 'Long & Short Efficient Frontier'), (long_only_frontier, 'Long only Efficient Frontier')]
 
-    axes[1].plot(long_only_frontier['std'] * 100, long_only_frontier['returns'] * 100, color='blue', label='Frontier without a Riskfree Security')
-    axes[1].plot(long_only_frontier['std_line'] * 100, long_only_frontier['returns_line'] * 100, color='red', label='Frontier with a Riskfree Security')
-    axes[1].scatter(long_only_frontier['std_tangency'] * 100, long_only_frontier['p_tangency'] * 100, zorder=5, color='black', label='Tangency-Portfolio')
-    axes[1].scatter(std_current_portfolio * 100, returns_current_portfolio * 100, zorder=5, color='green', label='Current Portfolio')
-    axes[1].set_xlabel('volatility (%)')
-    axes[1].set_ylabel('return (%)')
-    axes[1].set_title('Long only Efficient Frontier')
-    axes[1].grid(True, linestyle=':')
-    axes[1].legend(loc='upper left')
-
+    for ax, (f, title) in zip(axes, panels):
+        ax.plot(f['std'] * 100, f['returns'] * 100, color='blue', label='Frontier without a Riskfree Security')
+        ax.plot(f['std_line'] * 100, f['returns_line'] * 100, color='red', label='Frontier with a Riskfree Security')
+        ax.scatter(f['std_tangency'] * 100, f['p_tangency'] * 100, zorder=5, color='black', label='Tangency-Portfolio')
+        ax.scatter(std_current_portfolio * 100, returns_current_portfolio * 100, zorder=5, color='green', label='Current Portfolio')
+        ax.set_xlabel('Volatility (%)')
+        ax.set_ylabel('Return (%)')
+        ax.set_title(title)
+        ax.grid(True, linestyle=':')
+        ax.legend(loc='upper left')
 
     axes[0].set_xlim(0, long_only_frontier['std'].max() * 100 * 1.1)
     axes[0].set_ylim(0, long_only_frontier['returns'].max() * 100 * 1.3)
@@ -180,31 +172,22 @@ def plot_portfolio_weights(frontier, long_only_frontier, current_portfolio_w):
 
     x = np.arange(len(frontier['weights']))
     width = 0.25
-    
-    axes[0].bar(x - width, frontier['weights'].values * 100, width, label='Optimal Portfolio')
-    axes[0].bar(x, frontier['weights_gmvp'].values * 100, width, label='Global Minimum Variance Portfolio')
-    axes[0].bar(x + width, current_portfolio_w.values * 100, width, label='Current Portfolio')
-    axes[0].set_xticks(x)
-    axes[0].set_xticklabels(frontier['weights'].index, rotation=45)
-    axes[0].axhline(0, color='black', linewidth=0.8)
-    axes[0].set_title('Long & Short Portfolio Weights')
-    axes[0].set_xlabel('Asset')
-    axes[0].set_ylabel(' Weights (%)')
-    axes[0].legend(loc='upper left')
+    panels = [(frontier, 'Long & Short Portfolio Weights'), (long_only_frontier, 'Long only Portfolio Weights')]
 
-    axes[1].bar(x - width, long_only_frontier['weights'].values * 100, width, label='Optimal Portfolio')
-    axes[1].bar(x, long_only_frontier['weights_gmvp'].values * 100, width, label='Global Minimum Variance Portfolio')
-    axes[1].bar(x + width, current_portfolio_w.values * 100, width, label='Current Portfolio')
-    axes[1].set_xticks(x)
-    axes[1].set_xticklabels(frontier['weights'].index, rotation=45)
-    axes[1].axhline(0, color='black', linewidth=0.8)
-    axes[1].set_title('Long only Portfolio Weights')
-    axes[1].set_xlabel('Asset')
-    axes[1].set_ylabel(' Weights (%)')
-    axes[1].legend(loc='upper left')
+    for ax, (f, title) in zip(axes, panels):
+        ax.bar(x- width, f['weights'].values * 100, width, label='Optimal Portfolio')
+        ax.bar(x, f['weights_gmvp'].values * 100, width, label='Global Minimum Variance Portfolio')
+        ax.bar(x + width, current_portfolio_w.values * 100, width, label='Current Portfolio')
+        ax.set_xticks(x)
+        ax.set_xticklabels(f['weights'].index, rotation=45)
+        ax.axhline(0, color='black', linewidth=0.8)
+        ax.set_title(title)
+        ax.set_xlabel('Asset')
+        ax.set_ylabel('Weights (%)')
+        ax.legend(loc='upper left')
 
     fig.suptitle('Portfolio Weights: Current Portfolio vs. GMVP vs. Optimal Portfolio')
     plt.tight_layout()
     plt.show()
-
+    
 

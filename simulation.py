@@ -1,5 +1,4 @@
 import numpy as np
-import pandas as pd
 
 
 STEPS_PER_DAY = {'d':1, 'h':24, 'm':24*60}
@@ -26,7 +25,7 @@ def create_gbm_paths(df_daily_returns, mu:float, T:float, n_paths:int, unit:str,
 
     return S
 
-def evaluate_gmb(S):
+def evaluate_gbm(S):
     running_max = np.maximum.accumulate(S, axis=1)
     drawdowns = (S / running_max) - 1
     max_drawdowns = drawdowns.min(axis=1)

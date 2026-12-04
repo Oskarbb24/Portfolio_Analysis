@@ -1,5 +1,4 @@
 import pandas as pd
-import numpy as np
 import yfinance as yf
 
 SYMBOL = 'SPY'
@@ -33,11 +32,11 @@ def load_transactions(csv_file):
         raise ValueError(f'Unsupported currency: {unsupported}')
 
     if not not_usd_trades.empty:
-        exchange_currencys = [STANDARD_CURRENCY + currency + '=X' for currency in not_usd_trades['Price Currency'].unique()]
+        exchange_currencies = [STANDARD_CURRENCY + currency + '=X' for currency in not_usd_trades['Price Currency'].unique()]
 
         start_date = not_usd_trades['Date'].min() - pd.Timedelta(days=7)
         end_date = not_usd_trades['Date'].max() + pd.Timedelta(days=1)
-        exchange_rate = yf.download(exchange_currencys, start=start_date, end=end_date)['Close'] 
+        exchange_rate = yf.download(exchange_currencies, start=start_date, end=end_date)['Close'] 
 
         not_usd_trades = not_usd_trades.join(exchange_rate, on='Date')
         for currency in not_usd_trades['Price Currency'].unique():
